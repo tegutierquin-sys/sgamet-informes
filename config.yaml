@@ -7,6 +7,7 @@ monograficos:
       - nombre: "1ª Edición"
         fecha: "2025"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQAWHxES-VlzRJrb0je0pp2kAYMMPl0gwOu4UBVg3x1PyRE?e=KhaHGz"
+        resumen_url: ""
       - nombre: "2ª Edición · acceso al portal Fondos"
         fecha: "2026"
         sharepoint_url: "https://sgamet-fondosinversion.streamlit.app"
@@ -19,9 +20,11 @@ monograficos:
       - nombre: "1ª Edición"
         fecha: "2025"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQAlJTyYRmeyR6Ts2jPBtD84AQeESHNz0WNsTMMV2nO0W9M?e=hMxDwj"
+        resumen_url: ""
       - nombre: "2ª Edición"
         fecha: "2026"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQDLgENVKNHSSI_gi8q1vRAYAXmE4A20g2kdx_a806YYIa4?e=1ds6dl"
+        resumen_url: ""
 
 
   - titulo: "Cable Submarino"
@@ -32,6 +35,7 @@ monograficos:
       - nombre: "1ª Edición"
         fecha: "2026"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQDZxQdq73KiRYHHL-1CtkM-AdAcc17v_yRcsAE1hD-t6ZQ?e=55RFcd"
+        resumen_url: ""
 
   - titulo: "Torreros"
     icono: "🗼"
@@ -41,9 +45,11 @@ monograficos:
       - nombre: "1ª Edición"
         fecha: "2025"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQD8CHnSxAToRKf9FO0dgoEbAf_BlGs4WHxgz8Rn56T-PXw?e=pBpQNu"
+        resumen_url: ""
       - nombre: "2ª Edición"
-        fecha: "2025"
+        fecha: "2026"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQDG4sV4zjycS6CXs2P-G9EeAQMcsCq3BHdsKa94zqPBOkM?e=oe9OB7"
+        resumen_url: ""
         
   - titulo: "Fibercos"
     icono: "📶"
@@ -53,6 +59,7 @@ monograficos:
       - nombre: "1ª Edición"
         fecha: "2025"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQCg_FvsTpc7TbFBA2RZzR_0AWzX7BCre8lIuSL8RPU2Qt8?e=eOVOra"
+        resumen_url: ""
 
   - titulo: "Inteligencia Artificial"
     icono: "🤖"
@@ -62,6 +69,7 @@ monograficos:
       - nombre: "1ª Edición"
         fecha: "2026"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQD5Uri6v9LgS5NV_Eb8sn8JAajsTc3sn5yg4dxblm5ii9k?e=v9cajx"
+        resumen_url: ""
 
   - titulo: "Centro de Datos"
     icono: "🗄️"
@@ -71,6 +79,7 @@ monograficos:
       - nombre: "1ª Edición"
         fecha: "2026"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQBjV_MAz8P2SLcb49AoE__2Aez2vcVSUM_wJSMgLPZPxBY?e=ftSHIs" 
+        resumen_url: ""
 
   - titulo: "Edge"
     icono: "🔁⚡"
@@ -80,15 +89,17 @@ monograficos:
       - nombre: "1ª Edición"
         fecha: "2026"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQBW81VaLen-QpOAHrNDh2eOAR2ZZTn3Ng3X_hMN6WykP3c?e=x8a9c5" 
+        resumen_url: ""
 
   - titulo: "Semiconductores"
-    icono: ""
+    icono: "🔬"
     color: "#1a3a5c"
-    descripcion: "Análisis del sector de los semiconductores."
+    descripcion: "Sector de los semiconductores: tamaño de mercado, cadena de valor, posición de Europa y España y marco de la Chips Act europea."
     ediciones:
       - nombre: "1ª Edición"
         fecha: "2026"
         sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQD05nxBibMETL6izlqL6MupAZO2rAr1HrS9mPaaq5GjZqY?e=zKo04u" 
+        resumen_url: ""
 
 # ─────────────────────────────────────────────────────────────
 # CÓMO AÑADIR UN NUEVO MONOGRÁFICO:
@@ -103,6 +114,9 @@ monograficos:
 #      - nombre: "3ª Edición"
 #        fecha: "2026"
 #        sharepoint_url: "https://..."
+#        resumen_url: "https://..."            ← opcional: botón "Resumen"
+#                                                (vacío "" = "próximamente";
+#                                                 sin la línea = no sale botón)
 #        extra_links:                          ← opcional
 #          - etiqueta: "📊 Dashboard"
 #            url: "https://..."

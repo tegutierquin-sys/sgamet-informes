@@ -123,6 +123,12 @@ section.main > div { padding-left: 0 !important; padding-right: 0 !important; pa
 .badge-edicion { display: inline-block; background: #f4f1ec; border: 1px solid #e0dbd4; border-radius: 20px; padding: 4px 12px; font-size: 11px; font-weight: 500; color: #555; margin-right: 6px; margin-bottom: 6px; }
 .badge-edicion-latest { background: var(--card-color, #005aa0); color: white; border-color: var(--card-color, #005aa0); }
 
+/* BOTONES DE RESUMEN EJECUTIVO (uno por edición) */
+.card-resumenes { margin-top: auto; padding-top: 12px; border-top: 1px solid #eee; display: flex; flex-wrap: wrap; gap: 8px; }
+.btn-resumen { display: inline-block; background: #ffffff; color: var(--card-color, #003366) !important; border: 1.5px solid var(--card-color, #003366); border-radius: 10px; padding: 7px 14px; font-size: 12px; font-weight: 600; text-decoration: none; transition: all 0.2s; }
+.btn-resumen:hover { background: var(--card-color, #003366); color: #ffffff !important; text-decoration: none; }
+.btn-resumen-pendiente, .btn-resumen-pendiente:hover { background: #f4f1ec; color: #aaa !important; border: 1px dashed #ccc; cursor: default; }
+
 /* DETALLE */
 .detalle-header { background: linear-gradient(160deg, #003366 0%, #005A9C 60%, #F2C811 100%); padding: 16px 48px; border-bottom: 3px solid #F2C811; }
 .detalle-icono-titulo { display: flex; align-items: center; gap: 20px; }
@@ -288,8 +294,10 @@ div[data-testid="stAlert"] { background: rgba(220,50,50,0.15) !important; border
     min-width: 0;
 }
 .edicion-card-actions {
-    flex: 0 0 180px;
+    flex: 0 0 auto;
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
     justify-content: flex-end;
     align-items: center;
 }
@@ -413,6 +421,20 @@ def mostrar_inicio():
 # =============================================================
 # 3. MONOGRÁFICOS
 # =============================================================
+def boton_resumen(ed, etiqueta, color):
+    """Botón de resumen ejecutivo de una edición.
+    - Sin campo 'resumen_url' en el YAML → no se muestra nada.
+    - Campo vacío → aviso 'próximamente'.
+    - Con URL → enlace que abre el resumen en una pestaña nueva."""
+    if "resumen_url" not in ed:
+        return ""
+    url = (ed.get("resumen_url") or "").strip()
+    if url:
+        return ('<a href="' + url + '" target="_blank" class="btn-resumen" style="--card-color:' + color + '">'
+                '📄 ' + etiqueta + ' ↗</a>')
+    return '<span class="btn-resumen btn-resumen-pendiente">📄 ' + etiqueta + ' · próximamente</span>'
+
+
 def mostrar_monograficos():
     mostrar_cabecera("Biblioteca de Monográficos")
 
@@ -447,6 +469,12 @@ def mostrar_monograficos():
                         for j, ed in enumerate(mono["ediciones"]):
                             clase = "badge-edicion-latest" if j == len(mono["ediciones"]) - 1 else ""
                             badges_html += f'<span class="badge-edicion {clase}" style="--card-color:{mono["color"]}">{ed["nombre"]} · {ed["fecha"]}</span>'
+                        # Un botón de resumen por edición (etiqueta: "Resumen 1ª Edición", etc.)
+                        resumenes_html = "".join(
+                            boton_resumen(ed, "Resumen " + ed["nombre"].split("·")[0].strip(), mono["color"])
+                            for ed in mono["ediciones"]
+                        )
+                        bloque_resumenes = f'<div class="card-resumenes">{resumenes_html}</div>' if resumenes_html else ""
                         st.markdown(f"""
                         <div class="card-mono" style="--card-color:{mono['color']}">
                             <span class="card-icono">{mono['icono']}</span>
@@ -455,7 +483,7 @@ def mostrar_monograficos():
                             <div class="card-ediciones-label">{n_ediciones} edición{"es" if n_ediciones > 1 else ""}</div>
                             <div class="card-badges">
                                 {badges_html}
-                            </div>
+                            </div>{bloque_resumenes}
                         </div>
                         """, unsafe_allow_html=True)
                         if st.button("Ver monográfico →", key=f"btn_mono_{i}"):
@@ -497,6 +525,7 @@ def mostrar_monograficos():
                 url = ed.get('sharepoint_url', '')
                 extra_links = ed.get('extra_links', [])
                 botones_html = ('<a href="' + url + '" target="_blank" class="btn-acceder">Ver documento ↗</a>') if tiene_url else '<span class="badge-proximamente">🔒 Próximamente</span>'
+                botones_html += boton_resumen(ed, "Resumen ejecutivo", "#003366")
                 extras_html = ''.join('<a href="' + ex["url"] + '" target="_blank" class="btn-extra">' + ex["etiqueta"] + '</a>' for ex in extra_links)
                 extra_section = ('<div class="extra-links-row" style="margin-top:10px;padding-top:10px;border-top:1px solid #eee;width:100%">' + extras_html + '</div>') if extras_html else ''
                 card_html = (
