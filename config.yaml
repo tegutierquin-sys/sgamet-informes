@@ -58,7 +58,11 @@ monograficos:
     ediciones:
       - nombre: "1ª Edición"
         fecha: "2025"
-        sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQCg_FvsTpc7TbFBA2RZzR_0AWzX7BCre8lIuSL8RPU2Qt8?e=eOVOra"
+        sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQCg_FvsTpc7TbFBA2RZzR_0AWPwSCBsbFYWEpjChMu_gbc?e=BMQxz2"
+        resumen_url: ""
+      - nombre: "2ª Edición"
+        fecha: "20256
+        sharepoint_url: "https://colaboraage.sharepoint.com/:p:/s/SGAMET-Teams/IQCS1sNx_jG9QKjIhC-Il07zAeMDnHYUX-yScX3jaVPvAfU?e=rsQ434"
         resumen_url: ""
 
   - titulo: "Inteligencia Artificial"
